@@ -1,22 +1,36 @@
 # CV site
 
-My CV as a single-page site. Plain HTML, CSS and a small bit of JavaScript, no build step and no frameworks.
+My CV, live at [jackellinsworth.live](https://jackellinsworth.live). Skills are plotted on an interactive map, and picking a job or project draws routes to everything I used there. There's also a small model of multi-region DNS failover you can break.
+
+Plain HTML, CSS and JavaScript modules. No build step: GitHub Pages serves this folder as it is, and pushing to `main` publishes it.
 
 ## Structure
 
 ```
-index.html        the page
-css/style.css     all the styling, including dark/light themes and print
-js/main.js        theme toggle, current-section highlight, copy button
-fonts/            3270 font (subset) and its licence
+index.html           the page, readable without JavaScript
+css/style.css        styling, dark and light themes, print
+js/graph-data.js     every point on the map. Add a skill by adding a line
+js/graph.js          draws the map with D3
+js/failover.js       the region failover model
+js/app.js            page state with Alpine.js: theme, search, detail panel
+js/vendor/           D3 (only the modules used) and Alpine.js
+fonts/               B612 and its licence
 ```
 
 ## Running it
 
-Open `index.html` in a browser. That's it.
+JavaScript modules don't load from `file://`, so serve the folder:
+
+```
+python3 -m http.server
+```
+
+Then open http://localhost:8000.
 
 ## Notes
 
-- Dark/light follows the system setting until you pick one with the toggle, then it's remembered in localStorage.
-- Printing the page (Ctrl+P) gives a plain black and white paper version.
-- The font is [3270](https://github.com/rbanffy/3270font), cut down to the characters the page needs. Licence is in `fonts/LICENSE.txt`.
+- Cmd+K or Ctrl+K opens search. Arrow keys move around the map when it has focus.
+- Points can be linked to directly, for example `/#map/kubernetes`.
+- Dark/light follows the system setting until you pick one, then it's remembered.
+- Printing gives a plain black and white paper CV.
+- When adding a skill to the map, add it to the "All skills" list in `index.html` too.

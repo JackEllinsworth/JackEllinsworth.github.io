@@ -4,20 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Jack Ellinsworth CV</title>
-  <meta name="description" content="Jack Ellinsworth, public cloud engineer and degree apprentice at Barclays UK. Experience, education, skills, projects and contact details.">
+  <meta name="description" content="Jack Ellinsworth, public cloud engineer at Barclays UK. Multi-region AWS infrastructure, Kubernetes, AI agents and full-stack development, on an interactive skills map.">
   <meta name="color-scheme" content="light dark">
 
   <!-- what shows up when the link gets pasted into LinkedIn, Teams etc -->
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Jack Ellinsworth, Cloud Engineer">
-  <meta property="og:description" content="Public cloud engineer and degree apprentice at Barclays UK, working with AWS and Azure.">
+  <meta property="og:description" content="Jack Ellinsworth, public cloud engineer at Barclays UK. Multi-region AWS infrastructure, Kubernetes, AI agents and full-stack development, on an interactive skills map.">
 
-  <!-- tiny inline favicon (a block cursor) so there isn't a 404 for favicon.ico -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0f15'/%3E%3Crect x='5' y='3' width='6' height='10' fill='%2358d3cf'/%3E%3C/svg%3E">
+  <!-- tiny inline favicon (a chart waypoint) so there isn't a 404 for favicon.ico -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2314213f'/%3E%3Cpath d='M8 3l5 9H3z' fill='%23ff8ccb'/%3E%3C/svg%3E">
 
   <!-- has to run before the stylesheet, otherwise a saved dark/light choice
        flashes the wrong theme for a split second on load -->
   <script>
+    document.documentElement.classList.add('js');
     try {
       var savedTheme = localStorage.getItem('cv-theme');
       if (savedTheme === 'dark' || savedTheme === 'light') {
@@ -26,277 +27,318 @@
     } catch (err) {}
   </script>
 
+  <link rel="preload" href="fonts/b612-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
 </head>
-<body>
+<body x-data="cv" @keydown.window="if (($event.metaKey || $event.ctrlKey) && $event.key.toLowerCase() === 'k') { $event.preventDefault(); openPalette() }">
 
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#experience">Skip to experience</a>
 
 <header class="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top">J. Ellinsworth</a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#profile">Profile</a>
-      <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <!-- starts hidden, main.js shows it. no point showing a toggle that can't work -->
-    <div class="theme" id="theme" role="group" aria-label="Colour theme" hidden>
-      <button type="button" id="theme-dark" data-theme-set="dark" aria-pressed="false">Dark</button>
-      <button type="button" id="theme-light" data-theme-set="light" aria-pressed="false">Light</button>
-    </div>
+  <a class="brand" href="#top">Jack Ellinsworth</a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#experience">Experience</a>
+    <a href="#ai">AI</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-tools js-only">
+    <button type="button" class="btn" @click="openPalette()">Search <kbd>⌘K</kbd></button>
+    <button type="button" class="btn" @click="toggleTheme()" x-text="dark ? 'Light theme' : 'Dark theme'">Theme</button>
   </div>
 </header>
 
-<main id="main">
+<main>
 
-  <!-- ===== Intro ===== -->
+  <!-- ===== Intro and map ===== -->
   <section class="hero" id="top" aria-labelledby="name">
-    <div class="wrap">
-      <p class="eyebrow label"><span>Curriculum vitae</span><span>Updated October 2026</span></p>
-      <h1 id="name">Jack Ellinsworth<span class="cursor" aria-hidden="true"></span></h1>
-      <div class="hero-cols">
-        <div class="hero-lead">
-          <p class="lead">Public cloud engineer at Barclays, working with AWS and Azure while earning a BSc through a degree apprenticeship. Writing code since the age of 13.</p>
-          <p class="actions">
-            <a class="btn primary" href="#contact">Get in touch</a>
-            <a class="btn" href="https://www.linkedin.com/in/jack-ellinsworth-8146242b0" rel="noopener">LinkedIn</a>
-            <a class="btn" href="https://github.com/JackEllinsworth" rel="noopener">GitHub</a>
-          </p>
-        </div>
-        <!-- each label is wrapped in a span so the css can hide the dots behind it -->
-        <dl class="rows">
-          <div><dt><span>Role</span></dt><dd>Public Cloud Engineer</dd></div>
-          <div><dt><span>Employer</span></dt><dd>Barclays UK</dd></div>
-          <div><dt><span>Platforms</span></dt><dd>AWS, Azure</dd></div>
-          <div><dt><span>Certifications</span></dt><dd>Three, across AWS and Azure</dd></div>
-          <div><dt><span>Degree</span></dt><dd>BSc Digital and Technology Solutions</dd></div>
-          <div><dt><span>Results so far</span></dt><dd>First in Years 1 and 2</dd></div>
-          <div><dt><span>Coding since</span></dt><dd>Age 13</dd></div>
-          <div><dt><span>Based in</span></dt><dd>Lancashire, UK</dd></div>
-        </dl>
-      </div>
+    <div class="intro">
+      <h1 id="name">Jack Ellinsworth</h1>
+      <p class="lead">Cloud engineer at Barclays. I build multi-region infrastructure that fails over by itself, and I put AI agents to work on the repetitive parts.</p>
+      <p class="actions">
+        <a class="btn primary" href="#contact">Get in touch</a>
+        <a class="btn" href="https://www.linkedin.com/in/jack-ellinsworth-8146242b0" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/JackEllinsworth" rel="noopener">GitHub</a>
+      </p>
     </div>
-  </section>
 
-  <!-- ===== Profile ===== -->
-  <section class="sec" id="profile" aria-labelledby="h-profile">
-    <div class="wrap sec-in">
-      <div class="sec-label"><h2 class="rev" id="h-profile">Profile</h2></div>
-      <div class="sec-body prose">
-        <p>I'm a cloud engineer in the Public Cloud Engineering team at Barclays, based at the Radbroke campus in Knutsford. I joined in August 2024 as a degree apprentice and I'm now halfway through a BSc in Digital and Technology Solutions at Manchester Metropolitan University, with a First in both years so far.</p>
-        <p>At work I've led the architecture and rebuild of a multi-region application on AWS, helped build an internal web application from scratch and written the client package it depends on. Moving between infrastructure design, full-stack development and study has been a steep learning curve, and each has reinforced the others.</p>
-        <p>I started coding at 13 and have taken paid commissions since, building Discord bots, APIs and game systems, including a multiplayer game codebase of over 10,000 lines with its own REST backend. I hold three cloud certifications across AWS and Azure and I'm working towards AWS Solutions Architect Associate.</p>
+    <div class="chart js-only">
+      <svg class="map" x-ref="map" tabindex="0" role="group" aria-label="Skills map. Use the arrow keys to move between points, or search with Control K. The same skills are listed as text further down." @keydown="mapKey($event)"></svg>
+      <div class="zoom" role="group" aria-label="Map zoom">
+        <button type="button" @click="zoomIn()" aria-label="Zoom in">+</button>
+        <button type="button" @click="zoomOut()" aria-label="Zoom out">−</button>
+        <button type="button" @click="fit()">Fit</button>
       </div>
+      <ul class="legend" aria-label="Map key">
+        <li><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle class="k-place" r="9"/></svg>Job, project or degree</li>
+        <li><svg viewBox="-12 -12 24 24" aria-hidden="true"><path class="k-cert" d="M0,-9.5L9.5,0L0,9.5L-9.5,0Z"/></svg>Certification</li>
+        <li><svg viewBox="-12 -12 24 24" aria-hidden="true"><path class="k-skill" d="M0,-8L8,6L-8,6Z"/></svg>Skill</li>
+      </ul>
     </div>
+
+    <aside class="detail js-only" aria-label="Selected point" aria-live="polite">
+      <template x-if="!node">
+        <p class="hint">Pick any point on the map to see what it is and where I used it.</p>
+      </template>
+      <template x-if="node">
+        <div>
+          <p class="kind" x-text="kindName"></p>
+          <h2 x-text="node.label"></h2>
+          <p x-text="node.text"></p>
+          <template x-if="usedIn.length">
+            <div>
+              <h3>Where it comes from</h3>
+              <ul class="chips"><template x-for="n in usedIn" :key="n.id"><li><button type="button" @click="pick(n.id)" x-text="n.label"></button></li></template></ul>
+            </div>
+          </template>
+          <template x-if="skills.length">
+            <div :class="{ 'many': skills.length > 12 }">
+              <h3 x-text="skills.length === 1 ? '1 skill' : skills.length + ' skills'"></h3>
+              <ul class="chips"><template x-for="n in skills" :key="n.id"><li><button type="button" @click="pick(n.id)" x-text="n.label"></button></li></template></ul>
+            </div>
+          </template>
+          <template x-if="node.href"><p><a :href="node.href">Read more about this</a></p></template>
+        </div>
+      </template>
+    </aside>
   </section>
 
   <!-- ===== Experience (newest first) ===== -->
   <section class="sec" id="experience" aria-labelledby="h-experience">
-    <div class="wrap sec-in">
-      <div class="sec-label"><h2 class="rev" id="h-experience">Experience</h2></div>
-      <div class="sec-body stack">
+    <h2 id="h-experience">Experience</h2>
+    <div class="body">
+      <article class="entry">
+        <h3>Cloud Engineer Degree Apprentice, Barclays UK</h3>
+        <p class="meta">August 2024 to present, Knutsford</p>
+        <p>I work in a public cloud engineering team, across AWS and Azure, while studying for my degree.</p>
+        <h4>Multi-region infrastructure</h4>
+        <ul>
+          <li>Support and develop a multi-region service that handles tens of thousands of requests a day, using Route 53, Lambda and load balancers.</li>
+          <li>Led the architecture for rebuilding a multi-region application.</li>
+          <li>Implemented automatic, manual and geolocation failover, with monitoring.</li>
+          <li>Delivered zero-downtime releases with AWS CodeDeploy, CloudFormation and GitLab CI/CD, including automatic rollbacks.</li>
+        </ul>
+        <h4>Kubernetes and releases</h4>
+        <ul>
+          <li>Support and develop Kubernetes services that handle hundreds of thousands of requests a day.</li>
+          <li>Coordinate release strategies to roll changes out safely across environments.</li>
+        </ul>
+        <h4>Software and teamwork</h4>
+        <ul>
+          <li>Built an internal web application from the ground up with the team, using Python on the backend and Alpine.js and HTMX on the frontend.</li>
+          <li>Independently designed and built the internal client package that application depends on.</li>
+          <li>Collaborate across the team and present technical work to others.</li>
+        </ul>
+      </article>
 
-        <article class="entry">
-          <h3>Cloud Engineer Degree Apprentice <span class="tag">Current</span></h3>
-          <p class="meta"><span class="org">Barclays UK</span> · Aug 2024 to present · Knutsford, England</p>
-          <p class="note">Public Cloud Engineering team, based at Radbroke, working across AWS and Azure.</p>
-          <ul class="points">
-            <li>Led the architecture and rebuild of a multi-region application supporting critical customer infrastructure.</li>
-            <li>Implemented automatic, manual and geolocation failover, monitoring, and the DNS and network design with AWS Route 53.</li>
-            <li>Delivered it with zero-downtime, multi-region deployments using AWS CodeDeploy and CloudFormation, with automatic rollbacks through GitLab CI/CD pipelines.</li>
-            <li>Coordinated release strategies to roll changes out safely across environments.</li>
-            <li>Built an internal web application from the ground up with the team, using Python on the backend and Alpine.js and HTMX on the frontend.</li>
-            <li>Independently designed and built the internal client package that application depends on for its backend integrations.</li>
-            <li>Completed Years 1 and 2 of the degree alongside the role with a First in both, and earned three cloud certifications.</li>
-          </ul>
-        </article>
+      <article class="entry">
+        <h3>Volunteer programmer, online social server</h3>
+        <p class="meta">April 2021 to 2023</p>
+        <ul>
+          <li>Designed algorithms and data storage on MongoDB and MySQL.</li>
+          <li>Worked in a team of about five creating simulation games, taking on the most difficult programming tasks myself.</li>
+          <li>Ran the supporting software on a Linux VPS and managed the code in GitHub.</li>
+        </ul>
+      </article>
 
-        <article class="entry">
-          <h3>Volunteer programmer</h3>
-          <p class="meta"><span class="org">Online social server</span> · Apr 2021 to 2023</p>
-          <ul class="points">
-            <li>Programmed for an online social server, designing its algorithms and its data storage on MongoDB and MySQL.</li>
-            <li>Worked in a team of about five creating simulation games, taking on the most difficult programming tasks myself.</li>
-            <li>Ran the supporting software on a Linux VPS and managed the code in GitHub repositories.</li>
-          </ul>
-        </article>
+      <article class="entry">
+        <h3>Crew Member, McDonald's</h3>
+        <p class="meta">September 2022 to August 2024</p>
+        <ul>
+          <li>Worked busy weekend shifts alongside my A-levels, keeping the drive-thru moving and taking orders on EPOS systems.</li>
+          <li>Supervised and supported other crew members, and was trusted by managers to be reliable and on time.</li>
+        </ul>
+      </article>
 
-        <article class="entry">
-          <h3>Crew Member</h3>
-          <p class="meta"><span class="org">McDonald's</span> · Sep 2022 to Aug 2024</p>
-          <ul class="points">
-            <li>Worked busy weekend shifts alongside my A-levels, keeping the drive-thru moving and taking orders on EPOS systems.</li>
-            <li>Supervised and supported other crew members, and was trusted by managers to be reliable and on time.</li>
-          </ul>
-        </article>
+      <article class="entry">
+        <h3>Work experience, GCHQ and Fujitsu</h3>
+        <p class="meta">April 2023</p>
+        <ul>
+          <li>GCHQ: STEM and analysis work in a new team, splitting a problem into pairs and combining our analysis into a conclusion. It taught me the importance of confidentiality on sensitive work.</li>
+          <li>Fujitsu: modules in cyber security, quantum computing and the Internet of Things, including how software vulnerabilities allow unauthorised access.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
 
-        <article class="entry">
-          <h3>Work experience placements</h3>
-          <p class="meta"><span class="org">GCHQ and Fujitsu</span> · Apr 2023</p>
-          <ul class="points">
-            <li>GCHQ: STEM and analysis work in a team of new people, breaking a problem down, splitting the workload into pairs and combining our analysis into a conclusion. It taught me the importance of confidentiality on sensitive work.</li>
-            <li>Fujitsu: completed modules in cyber security, quantum computing and the Internet of Things, including how software vulnerabilities allow unauthorised access to systems.</li>
-          </ul>
-        </article>
-
+  <!-- ===== Failover model ===== -->
+  <section class="sec wide js-only" id="failover" aria-labelledby="h-failover">
+    <h2 id="h-failover">Take a region offline</h2>
+    <div class="body">
+      <p class="intro-text">This is the kind of failover I work on, reduced to its basics. Switch a region off: its health checks fail, DNS stops sending people there, and their traffic moves to the next region.</p>
+      <div class="regions">
+        <template x-for="r in regions" :key="r.id">
+          <button type="button" class="region-btn" :class="{ 'down': !sim.up[r.id] }" @click="toggleRegion(r.id)">
+            <span class="r-act" x-text="(sim.up[r.id] ? 'Take ' + r.name + ' offline' : 'Bring ' + r.name + ' back')"></span>
+            <span class="r-state" x-text="regionStatus(r.id)"></span>
+          </button>
+        </template>
       </div>
+      <svg class="failover" x-ref="failover" role="img" aria-label="Diagram of users in Europe, the Americas and Asia Pacific reaching three regions through Route 53, a load balancer and Lambda. The event list below describes each change."></svg>
+      <div class="sim-foot">
+        <p class="counts"><span><b x-text="sim.served.toLocaleString('en-GB')">0</b> served</span> <span><b x-text="sim.failed.toLocaleString('en-GB')">0</b> failed</span>
+          <button type="button" class="btn" @click="togglePause()" x-text="sim.paused ? 'Resume traffic' : 'Pause traffic'">Pause traffic</button></p>
+        <ol class="log" aria-live="polite" aria-label="Events">
+          <template x-if="!sim.log.length"><li>All three regions are healthy.</li></template>
+          <template x-for="e in sim.log" :key="e.id"><li x-text="e.text"></li></template>
+        </ol>
+      </div>
+      <p class="small">A simplified model with made-up traffic. It doesn't show Barclays' systems.</p>
+    </div>
+  </section>
+
+  <!-- ===== AI ===== -->
+  <section class="sec" id="ai" aria-labelledby="h-ai">
+    <h2 id="h-ai">AI and agents</h2>
+    <div class="body">
+      <p class="lead">I use AI as part of how I engineer, and I back that up with a Microsoft certification in the fundamentals.</p>
+      <dl class="facts">
+        <div><dt>Agents</dt><dd>Working knowledge of AI agents: giving them tools, context and limits so they can carry a task through.</dd></div>
+        <div><dt>Automation</dt><dd>Experience automating workflows with AI agents, to cut down on repetitive manual steps.</dd></div>
+        <div><dt>Tools</dt><dd>Comfortable across different AI technologies, including coding agents such as Claude Code.</dd></div>
+        <div><dt>Certification</dt><dd>Microsoft Certified: Azure AI Fundamentals.</dd></div>
+      </dl>
+      <article class="entry" id="coachlane">
+        <h3>Coachlane, built with AI agents</h3>
+        <p class="meta">Own project, in development since October 2026. Next.js, TypeScript, PostgreSQL, Docker</p>
+        <p>A booking app where personal trainers publish their availability and classes, and customers book them. I'm building it with Claude Code.</p>
+        <ul>
+          <li>Agents work from a written architecture spec, one phase at a time, with clear criteria for when each phase is done.</li>
+          <li>Project rules in the repository tell agents how to handle security, data and testing.</li>
+          <li>Type checks and unit, integration and browser tests have to pass before work counts as finished.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Projects ===== -->
+  <section class="sec" id="projects" aria-labelledby="h-projects">
+    <h2 id="h-projects">Projects</h2>
+    <div class="body">
+      <p class="lead">I've been writing code since I was 13, and taking paid commissions along the way.</p>
+      <article class="entry">
+        <h3>ZeuraCore, a multiplayer airline simulation</h3>
+        <p class="meta">Own project, August 2021 to July 2024. Luau, Node.js, Express, MongoDB</p>
+        <p>Players check in, clear security, board and fly, while staff run the airport with in-game tools. Around 100 files and over 10,000 lines of my own code.</p>
+        <ul>
+          <li>Client-server architecture with the server in charge: every staff-only request is checked against a central permission service.</li>
+          <li>Event-driven services. The flight service publishes changes, and screens, gates and check-in desks subscribe.</li>
+          <li>A REST API in Node.js and Express in front of MongoDB, with a separate API key per endpoint.</li>
+          <li>Hosted on my own VPS, with secured ports, SSL certificates and a domain name.</li>
+          <li>Automatic check-in queues, alerts when a payment fails, and batched, throttled autosaves.</li>
+          <li>Built and sold airport systems like these to other developers on commission.</li>
+        </ul>
+        <p><a href="https://github.com/JackEllinsworth/zeura-core-public-showcase" rel="noopener">See the ZeuraCore code on GitHub</a></p>
+      </article>
+
+      <article class="entry">
+        <h3>ErrBnb, an Airbnb-style booking site</h3>
+        <p class="meta">University, full-stack web development. Vue, Node.js, Express, SQLite</p>
+        <p>Accounts and login, property listings, bookings, cancellations, reviews and saved drafts.</p>
+      </article>
+
+      <article class="entry">
+        <h3>Board game simulation</h3>
+        <p class="meta">University, software design and architecture. Java, Spring Boot, Maven, JUnit</p>
+        <p>A configurable board game with saved games and replays.</p>
+      </article>
+
+      <article class="entry">
+        <h3>Discord bots</h3>
+        <p class="meta">Paid commission and personal projects. Node.js</p>
+        <p>A music bot delivered to a client's brief, plus my own bots for moderation and games.</p>
+      </article>
     </div>
   </section>
 
   <!-- ===== Education ===== -->
   <section class="sec" id="education" aria-labelledby="h-education">
-    <div class="wrap sec-in">
-      <div class="sec-label"><h2 class="rev" id="h-education">Education</h2></div>
-      <div class="sec-body">
-        <div class="stack">
-
-          <article class="entry">
-            <h3>BSc Digital and Technology Solutions <span class="tag">In progress</span></h3>
-            <p class="meta"><span class="org">Manchester Metropolitan University</span> · Sep 2024 to Sep 2028 · Degree apprenticeship with Barclays</p>
-            <p class="note">First in both Years 1 and 2. Study so far covers Java, APIs, operating systems, software architecture and design, and SQL database management, including advanced queries and migration strategies.</p>
-          </article>
-
-          <article class="entry">
-            <h3>A-levels</h3>
-            <p class="meta"><span class="org">Blackpool Sixth Form College</span> · Sep 2022 to Jun 2024</p>
-            <dl class="rows grades">
-              <div><dt><span>Maths</span></dt><dd>A*</dd></div>
-              <div><dt><span>Computer Science</span></dt><dd>A*</dd></div>
-              <div><dt><span>Physics</span></dt><dd>B</dd></div>
-            </dl>
-            <p class="note">Won the college's A Level Computer Science Student Award 2024 for exceptional coursework.</p>
-          </article>
-
-          <article class="entry">
-            <h3>GCSEs</h3>
-            <p class="meta"><span class="org">Cardinal Allen Catholic High School</span> · 2017 to 2022 · Nine GCSEs, all at grades 7 to 9</p>
-            <!-- grouped by grade, nine separate rows was too long -->
-            <dl class="rows bands">
-              <div><dt><span>Grade 9</span></dt><dd>Computer Science, Religious Education</dd></div>
-              <div><dt><span>Grade 8</span></dt><dd>Mathematics, English Literature, Biology, Chemistry, Product Design</dd></div>
-              <div><dt><span>Grade 7</span></dt><dd>English Language, Physics</dd></div>
-            </dl>
-          </article>
-
-        </div>
-
-        <div class="sub">
-          <h3 class="label">Certifications</h3>
-          <ul class="points">
-            <li>AWS Certified Cloud Practitioner</li>
-            <li>Microsoft Azure Fundamentals</li>
-            <li>Microsoft Azure AI Fundamentals</li>
-            <li>Working towards AWS Certified Solutions Architect, Associate</li>
-          </ul>
-        </div>
-      </div>
+    <h2 id="h-education">Education and certifications</h2>
+    <div class="body">
+      <article class="entry">
+        <h3>BSc Digital and Technology Solutions, Manchester Metropolitan University</h3>
+        <p class="meta">September 2024 to September 2028, degree apprenticeship with Barclays</p>
+        <p>First in both Years 1 and 2. Modules include Java software design and architecture, full-stack web development, APIs, operating systems and SQL database management.</p>
+      </article>
+      <article class="entry">
+        <h3>Certifications</h3>
+        <ul>
+          <li>Microsoft Azure AI Fundamentals</li>
+          <li>Microsoft Azure Fundamentals</li>
+          <li>AWS Certified Cloud Practitioner</li>
+          <li>Working towards AWS Certified Solutions Architect, Associate</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <h3>A-levels, Blackpool Sixth Form College</h3>
+        <p class="meta">September 2022 to June 2024</p>
+        <p>Maths A*, Computer Science A*, Physics B. Won the college's A Level Computer Science Student Award 2024 for exceptional coursework.</p>
+      </article>
+      <article class="entry">
+        <h3>GCSEs, Cardinal Allen Catholic High School</h3>
+        <p class="meta">2017 to 2022</p>
+        <p>Nine GCSEs. Grade 9 in Computer Science and Religious Education. Grade 8 in Mathematics, English Literature, Biology, Chemistry and Product Design. Grade 7 in English Language and Physics.</p>
+      </article>
     </div>
   </section>
 
-  <!-- ===== Skills ===== -->
+  <!-- ===== Skills: the map as plain text, for print, screen readers and no-js ===== -->
   <section class="sec" id="skills" aria-labelledby="h-skills">
-    <div class="wrap sec-in">
-      <div class="sec-label"><h2 class="rev" id="h-skills">Skills</h2></div>
-      <div class="sec-body">
-        <dl class="rows zebra skills">
-          <div><dt><span>Cloud platforms</span></dt><dd>AWS, Azure, Google Cloud Platform</dd></div>
-          <div><dt><span>AWS services</span></dt><dd>EC2, Route 53, CloudFormation, CodeDeploy</dd></div>
-          <div><dt><span>Resilience</span></dt><dd>Multi-region architecture, automatic and manual failover, zero-downtime deployments, automatic rollbacks, monitoring, release strategy</dd></div>
-          <div><dt><span>Networking</span></dt><dd>Network design, DNS, geolocation failover, SSL certificates and domains</dd></div>
-          <div><dt><span>Languages</span></dt><dd>Python, Java, JavaScript (Node.js), SQL, Lua and Luau, Visual Basic .NET</dd></div>
-          <div><dt><span>Architecture</span></dt><dd>Client-server architecture, event-driven and decoupled services, in-memory caching, client library design, software architecture and design</dd></div>
-          <div><dt><span>Development</span></dt><dd>REST APIs with Express, webhook integrations, Alpine.js, HTMX, game engine scripting</dd></div>
-          <div><dt><span>Access control</span></dt><dd>Role-based permissions, server-side validation of client requests, secrets kept out of source control</dd></div>
-          <div><dt><span>Databases</span></dt><dd>SQL database management, advanced queries, migration strategies, MySQL, MongoDB</dd></div>
-          <div><dt><span>Pipelines</span></dt><dd>GitLab CI/CD pipelines</dd></div>
-          <div><dt><span>Systems</span></dt><dd>Linux and the UNIX command line, VPS servers, operating systems</dd></div>
-          <div><dt><span>Tools</span></dt><dd>Git, GitHub and the GitHub CLI, VS Code, Visual Studio, PyCharm</dd></div>
-          <div><dt><span>Ways of working</span></dt><dd>Collaborative development, change management, business relationship management</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Projects (own time, the work ones are under Experience) ===== -->
-  <section class="sec" id="projects" aria-labelledby="h-projects">
-    <div class="wrap sec-in">
-      <div class="sec-label"><h2 class="rev" id="h-projects">Projects</h2></div>
-      <div class="sec-body stack">
-
-        <p>I've been building things in my own time since I was 13. My work projects are under Experience.</p>
-
-        <article class="entry">
-          <h3>ZeuraCore, a multiplayer airline simulation</h3>
-          <p class="meta"><span class="org">Own project</span> · Aug 2021 to Jul 2024 · Luau, Node.js, Express, MongoDB</p>
-          <p class="note">The server and client code behind a multiplayer game where players check in, clear security, board and fly, while staff run the airport with in-game tools. Around 100 files and over 10,000 lines of my own code.</p>
-          <ul class="points">
-            <li>Client-server architecture with the server in charge: every staff-only request is checked against a central permission service, so the client is never trusted.</li>
-            <li>Event-driven services. The flight service publishes changes and the screens, gates, check-in desks and in-flight systems subscribe, which keeps them decoupled.</li>
-            <li>Player, moderation and flight data stored in MongoDB behind a REST API that I wrote with Node.js and Express, called over HTTPS with a separate API key per endpoint.</li>
-            <li>Hosted that API on my own VPS, set up from the UNIX command line with secured server ports, SSL certificates and a domain name.</li>
-            <li>An automatic queue system for the check-in desks, purchase receipt handling that alerts staff when a payment fails, and batched, throttled autosaves.</li>
-            <li>Built and sold airport systems like these to other developers on commission.</li>
-          </ul>
-          <p class="note">Code: <a href="https://github.com/JackEllinsworth/zeura-core-public-showcase" rel="noopener">zeura-core-public-showcase on GitHub</a></p>
-        </article>
-
-        <article class="entry">
-          <h3>Commissioned Discord bot with music playback</h3>
-          <p class="meta"><span class="org">Paid commission</span> · Node.js</p>
-          <p class="note">Took a client's brief through to a finished bot and delivered it as paid work. Written in Node.js, with music playback alongside its other features.</p>
-        </article>
-
-        <article class="entry">
-          <h3>Discord bots for moderation and games</h3>
-          <p class="meta"><span class="org">Personal projects</span></p>
-          <p class="note">Bots that handle server moderation and run games. I kept these in GitHub repositories, which is where I learned version control properly, including reverting commits and using the GitHub CLI.</p>
-        </article>
-
-      </div>
+    <h2 id="h-skills">All skills</h2>
+    <div class="body">
+      <dl class="facts">
+        <div><dt>Cloud</dt><dd>AWS (Route 53, Lambda, EC2, load balancers, CloudFormation, CodeDeploy), Azure, Google Cloud, Kubernetes</dd></div>
+        <div><dt>Resilience</dt><dd>Multi-region architecture, automatic, manual and geolocation failover, DNS, network design, SSL certificates, zero-downtime deployments, automatic rollbacks</dd></div>
+        <div><dt>AI</dt><dd>AI agents, workflow automation with agents, AI coding tools, Azure AI Fundamentals</dd></div>
+        <div><dt>Operations</dt><dd>Log analysis with Observe (a publicly available observability platform), monitoring, GitLab CI/CD, release strategy, Linux, VPS servers</dd></div>
+        <div><dt>Languages</dt><dd>Python, Java, JavaScript, SQL, Lua and Luau, Visual Basic .NET</dd></div>
+        <div><dt>Web</dt><dd>Alpine.js, HTMX, Vue, Node.js, Express, REST APIs, webhooks, authentication, role-based permissions</dd></div>
+        <div><dt>Design</dt><dd>Software architecture, design patterns, client-server and event-driven systems, caching, client libraries, Spring Boot</dd></div>
+        <div><dt>Data</dt><dd>MySQL, SQLite, MongoDB, advanced queries, migration strategies</dd></div>
+        <div><dt>Tools</dt><dd>Git, GitHub and the GitHub CLI, IntelliJ IDEA, VS Code, Visual Studio, PyCharm</dd></div>
+        <div><dt>People</dt><dd>Collaboration, presenting, change management, business relationship management, client work</dd></div>
+      </dl>
     </div>
   </section>
 
   <!-- ===== Contact ===== -->
   <section class="sec" id="contact" aria-labelledby="h-contact">
-    <div class="wrap sec-in">
-      <div class="sec-label"><h2 class="rev" id="h-contact">Contact</h2></div>
-      <div class="sec-body prose">
-        <p>The quickest way to reach me is LinkedIn or email.</p>
-        <dl class="rows contact">
-          <div><dt><span>LinkedIn</span></dt><dd><a href="https://www.linkedin.com/in/jack-ellinsworth-8146242b0" id="c-linkedin" rel="noopener">linkedin.com/in/jack-ellinsworth-8146242b0</a></dd></div>
-          <!-- data-copy is the id of the element whose text the button copies (see main.js) -->
-          <div><dt><span>Email</span></dt><dd><a href="mailto:jackellinsworth@gmail.com" id="c-email">jackellinsworth@gmail.com</a><button type="button" class="btn small" id="copy-email" data-copy="c-email">Copy</button></dd></div>
-          <div><dt><span>GitHub</span></dt><dd><a href="https://github.com/JackEllinsworth" id="c-github" rel="noopener">github.com/JackEllinsworth</a></dd></div>
-          <div><dt><span>Location</span></dt><dd>Thornton-Cleveleys, Lancashire</dd></div>
-        </dl>
-        <p class="sr" id="live" role="status" aria-live="polite"></p>
-      </div>
+    <h2 id="h-contact">Contact</h2>
+    <div class="body">
+      <p class="lead">The quickest way to reach me is LinkedIn or email.</p>
+      <dl class="facts">
+        <div><dt>Email</dt><dd><a href="mailto:jackellinsworth@gmail.com">jackellinsworth@gmail.com</a> <button type="button" class="btn js-only" @click="copyEmail()">Copy</button></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jack-ellinsworth-8146242b0" rel="noopener">linkedin.com/in/jack-ellinsworth-8146242b0</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/JackEllinsworth" rel="noopener">github.com/JackEllinsworth</a></dd></div>
+        <div><dt>Location</dt><dd>Thornton-Cleveleys, Lancashire</dd></div>
+      </dl>
     </div>
   </section>
-
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <p>© 2026 Jack Ellinsworth. Set in 3270, an open-source typeface drawn from the display of IBM's 3270 terminals.</p>
-    <p><a href="#top">Back to top</a></p>
-  </div>
+  <p>Updated December 2026. Built with D3 and Alpine.js, and set in B612, a typeface designed for aircraft cockpit screens.</p>
 </footer>
 
-<!-- status line along the bottom. purely decorative (the nav already says where
-     you are) so it's hidden from screen readers -->
-<div class="status" aria-hidden="true">
-  <div class="wrap status-in">
-    <span class="status-id">4B</span>
-    <span class="status-path">Jack.Ellinsworth.CV</span>
-    <span class="status-sec" id="status-sec">Top</span>
-    <span class="status-pos" id="status-pos">00/06</span>
+<!-- ===== Command palette ===== -->
+<dialog class="palette" x-ref="palette" aria-label="Search" @click.self="$refs.palette.close()">
+  <div class="palette-in">
+    <input x-ref="search" type="text" x-model="query" @input="cursor = 0" placeholder="Search skills, projects and sections" aria-label="Search skills, projects and sections"
+      role="combobox" aria-expanded="true" aria-controls="cmd-list" :aria-activedescendant="results.length ? 'cmd-' + cursor : null" autocomplete="off" spellcheck="false"
+      @keydown.down.prevent="moveCursor(1)" @keydown.up.prevent="moveCursor(-1)" @keydown.enter.prevent="run(results[cursor])">
+    <ul id="cmd-list" role="listbox" aria-label="Results">
+      <template x-for="(c, i) in results" :key="c.id">
+        <li :id="'cmd-' + i" role="option" :aria-selected="i === cursor" @click="run(c)" @pointermove="cursor = i"><span x-text="c.label"></span><span class="cmd-hint" x-text="c.hint"></span></li>
+      </template>
+    </ul>
+    <p class="none" x-show="!results.length">Nothing matches. Try a technology, such as Lambda or Vue.</p>
   </div>
-</div>
+</dialog>
+
+<p class="toast" role="status" :class="{ 'show': message }" x-text="message"></p>
 
 <!-- structured data so search engines know this page is about a person -->
 <script type="application/ld+json">
@@ -315,6 +357,5 @@
 }
 </script>
 
-<script src="js/main.js"></script>
 </body>
 </html>
