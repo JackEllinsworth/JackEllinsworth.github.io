@@ -168,7 +168,7 @@ h1 { font-size: clamp(2.4rem, 3.6vw, 3.25rem); line-height: 1.02; letter-spacing
 .lead { font-size: 1.1875rem; line-height: 1.5; text-wrap: pretty; }
 .entry + .entry { margin-top: 2.75rem; }
 .lead + .entry { margin-top: 1.75rem; }
-.facts + .entry { margin-top: 2.5rem; }
+.facts + .entry { margin-top: 4.5rem; }
 .entry h3 { font-size: 1.1875rem; }
 .entry h4 { font-size: 1rem; margin-top: 1.4rem; }
 .entry .meta { color: var(--dim); font-size: 0.9375rem; margin-top: 0.3rem; }
